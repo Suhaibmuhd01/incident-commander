@@ -21,16 +21,10 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Swift
+        uses: SwiftyLab/setup-swift@latest
       - name: Show Swift version
         run: swift --version
       - name: Build and test engine
         run: swift test
-      - name: Set up Swift
-        uses: SwiftyLab/setup-swift@latest
-
-
-
-
-
-
 
