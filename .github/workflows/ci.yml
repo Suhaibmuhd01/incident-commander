@@ -25,3 +25,12 @@ jobs:
         run: swift --version
       - name: Build and test engine
         run: swift test
+      - name: Set up Swift
+        uses: SwiftyLab/setup-swift@latest
+
+
+
+
+
+
+
