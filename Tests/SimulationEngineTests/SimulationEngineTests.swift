@@ -27,9 +27,11 @@ final class SimulationEngineTests: XCTestCase {
     }
 
     func testSensiblePlaySurvivesTheShift() {
+        // Scale and cache early, roll back the bad deploy, then rate-limit
+        // the viral spike instead of buying capacity the budget cannot carry.
         let actions: [PlayerAction] = [
             .scaleUp, .enableCache, .wait, .wait,
-            .rollbackDeploy, .scaleUp, .wait, .wait, .wait, .wait
+            .rollbackDeploy, .rateLimit, .wait, .wait, .wait, .wait
         ]
         let final = engine.replay(actions: actions)
         XCTAssertTrue(final.finished)
