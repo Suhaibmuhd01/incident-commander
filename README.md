@@ -8,12 +8,10 @@ signals, act under time and budget pressure, and keep the SLO alive.
 
 Design and engine scaffold, started 1 January 2027. The simulation engine in
 `Sources/SimulationEngine` is pure Swift with no Apple-framework imports, so
-it builds and tests on Windows and Linux as well as macOS. The SwiftUI app
-target comes after the engine and prototype are validated.
-
-Note: this scaffold was written on a machine without a Swift toolchain, so
-it has not been compiled yet. First task on a Swift-capable machine:
-`swift test` and fix anything the compiler flags.
+it builds and tests on Windows and Linux as well as macOS. CI runs
+`swift test` on macOS and Windows runners for every push to main; the first
+fully green run was run #4 on 1 January 2027. The SwiftUI app target comes
+after the engine and prototype are validated.
 
 ## Development without a Mac
 
